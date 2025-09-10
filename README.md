@@ -6,6 +6,33 @@ Employee Assistant is an Chat bot built using Azure open ai, Azure Search and py
 
 ![screenshot](application.png)!
 
+## Architecture
+
+```
+User Question
+     │
+     ▼
+┌─────────────────────┐
+│  Azure OpenAI       │ ← Embedding: text-embedding-3-small
+│  (Embed Query)      │    Converts question to 1536-dim vector
+└─────────────────────┘
+     │
+     ▼
+┌─────────────────────┐
+│  Azure AI Search    │ ← Hybrid search: keyword + vector
+│  (Find Relevant     │    Returns top-5 most relevant chunks
+│   Document Chunks)  │
+└─────────────────────┘
+     │
+     ▼
+┌─────────────────────┐
+│  Azure OpenAI       │ ← Generation: GPT-4o-mini
+│  (Generate Answer)  │    Answers using ONLY the retrieved context
+└─────────────────────┘
+     │
+     ▼
+  Answer + Sources
+```
 
 # About RAG
 Retrieval Augmented Generation (RAG) is an architecture that augments the capabilities of a Large Language Model (LLM) like ChatGPT by adding an information retrieval system that provides grounding data.
